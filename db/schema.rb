@@ -12,14 +12,16 @@
 
 ActiveRecord::Schema[7.0].define(version: 2025_10_23_180828) do
   create_table "job_results", force: :cascade do |t|
-    t.string "uid"
-    t.integer "status"
+    t.string "uid", null: false
+    t.integer "status", default: 0, null: false
     t.text "result"
-    t.text "errors"
+    t.text "errors_map"
     t.text "words"
     t.string "error_message"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["status"], name: "index_job_results_on_status"
+    t.index ["uid"], name: "index_job_results_on_uid", unique: true
   end
 
 end

@@ -25,6 +25,15 @@ require 'rspec/rails'
 #
 # Rails.root.glob('spec/support/**/*.rb').sort_by(&:to_s).each { |f| require f }
 
+require 'webmock/rspec'
+WebMock.disable_net_connect!(allow_localhost: true)
+
+Dir[Rails.root.join('spec/support/**/*.rb')].sort.each { |f| require f }
+
+require 'active_job/test_helper'
+RSpec.configure { |c| c.include ActiveJob::TestHelper }
+ActiveJob::Base.queue_adapter = :test
+
 # Checks for pending migrations and applies them before tests are run.
 # If you are not using ActiveRecord, you can remove these lines.
 begin
